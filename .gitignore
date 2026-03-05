@@ -1,0 +1,33 @@
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Secrets & Local Config
+.env
+.env.local
+
+# Build Artifacts
+dist/
+build/
+*.egg-info/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# GSD / Tooling
+# State artifacts in .gsd/ SHOULD NOT be ignored.
+# Only ignore local/temp logs if any.
+.python-version
