@@ -1,8 +1,13 @@
-# STATE.md
+> **Current Phase**: Final Polish & Handover
+> **Next Step**: Review final artifacts
 
-> **Current Phase**: Phase 0: Project Initialized
-> **Next Step**: `/plan 1`
+## Phase 1: Foundation & Auth
+- [x] Initialized project with `uv`
+- [x] Implemented API Key authentication
+- [x] Verified connection with `debug` command
 
-## Phase 0: Initialized
-- [x] Initialized project with `SPEC.md`, `ROADMAP.md`, and `REQUIREMENTS.md`.
-- [x] Researched Vault API documentation.
+## Phase 5: Library Refactor
+- [x] Refactored to Pydantic models in `models.py`
+- [x] Added `AsyncVaultClient` support
+- [x] Enabled top-level library imports
+- [x] Verified with 8 passing unit tests
