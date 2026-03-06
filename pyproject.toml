@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.28.1",
+    "platformdirs>=4.9.4",
     "pydantic-settings>=2.13.1",
     "rich>=14.3.3",
     "typer[all]>=0.15.1",

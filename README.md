@@ -14,21 +14,29 @@ uv sync
 
 ## Configuration
 
-The CLI requires an API key from your Internet Archive Vault account.
+The CLI requires an API key from your Internet Archive Vault account. 
 
-1. Create a `.env` file in the project root:
-   ```bash
-   cp .env.example .env
-   ```
-2. Edit `.env` and set your key:
-   ```text
-   VAULT_API_KEY=your_actual_api_key_here
-   ```
-
-Alternatively, you can set it as an environment variable in your shell:
+### 1. Automated Setup (Recommended)
+You can easily set your API key using the `config` command:
 ```bash
-export VAULT_API_KEY=your_actual_api_key_here
+uv run vault-cli config --set-key YOUR_ACTUAL_API_KEY
 ```
+This will store the key in your user's standard configuration directory (e.g., `~/Library/Application Support/vault-cli/config.env` on macOS).
+
+### 2. Manual Setup
+Alternatively, you can provide the API key via environment variables:
+
+- **Environment Variable**:
+  ```bash
+  export VAULT_API_KEY=your_actual_api_key_here
+  ```
+- **Local .env file**: 
+  Create a `.env` file in the directory where you run the command:
+  ```text
+  VAULT_API_KEY=your_actual_api_key_here
+  ```
+
+**Priority Order**: Environment Variable > Local `.env` > Global Config.
 
 ## Usage
 

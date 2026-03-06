@@ -1,9 +1,10 @@
+import os
 import typer
 import httpx
 from typing import Optional
 from rich.console import Console
 from rich.table import Table
-from .auth import settings
+from .auth import settings, get_config_path, get_config_dir
 from .api import VaultClient
 
 app = typer.Typer(help="Internet Archive Vault CLI", no_args_is_help=True)
@@ -34,6 +35,38 @@ def debug():
 def version():
     """Show version info."""
     console.print("Vault CLI v0.1.0")
+
+@app.command()
+def config(
+    set_key: Optional[str] = typer.Option(None, "--set-key", help="Set the Vault API key"),
+):
+    """Manage Vault CLI configuration."""
+    config_path = get_config_path()
+    config_dir = get_config_dir()
+    
+    if set_key:
+        os.makedirs(config_dir, exist_ok=True)
+        with open(config_path, "w") as f:
+            f.write(f"VAULT_API_KEY={set_key}\n")
+        console.print(f"[bold green]API key saved to {config_path}[/bold green]")
+        return
+
+    console.print(f"\n[bold underline]Vault CLI Configuration[/bold underline]")
+    console.print(f"Config File: [cyan]{config_path}[/cyan]")
+    
+    if os.path.exists(config_path):
+        console.print("Status: [green]Config file exists[/green]")
+    else:
+        console.print("Status: [yellow]No global config file found[/yellow]")
+
+    key_status = "[green]Set[/green]" if settings.vault_api_key and settings.vault_api_key != "your_api_key_here" else "[red]Not set (or default)[/red]"
+    console.print(f"API Key: {key_status}")
+    
+    console.print(f"\nTo generate an API key, visit:")
+    console.print("[blue]https://vault.archive-it.org/administration?sort=username&page=1[/blue]")
+    
+    console.print(f"\nTo set your API key, run:")
+    console.print("[bold]vault-cli config --set-key YOUR_API_KEY[/bold]\n")
 
 collections_app = typer.Typer(help="Manage collections")
 app.add_typer(collections_app, name="collections")
